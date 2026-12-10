@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Jathish Krishna K S | Web Lab - Assignment 2</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#222}
+header{background:linear-gradient(90deg,#2f4f8f,#4a78c2);color:#fff;text-align:center;padding:1.2rem 1rem}
+header h1{font-size:1.5rem}
+.page{max-width:600px;margin:1.5rem auto;background:#fff;border:2px solid #2f4f8f;border-radius:12px;padding:1.5rem}
+@media(max-width:640px){.page{margin:1rem}}
+.input-group{margin-bottom:1rem}
+.input-group label{display:block;font-weight:bold;margin-bottom:.3rem}
+.input-group input,.input-group select,.input-group textarea{width:100%;padding:.55rem;border:1px solid #aab4c8;border-radius:4px}
+.error{color:#c0182b;font-size:.85rem;margin-top:.2rem}
+.ok{color:#17692f;margin-bottom:1rem}
+button{background:#2f6fd6;color:#fff;border:0;padding:.6rem 1.3rem;border-radius:5px;cursor:pointer;font-size:1rem}
+button:hover{background:#1f4fa8}
+table{width:100%;border-collapse:collapse}
+th{background:#2f4f8f;color:#fff;text-align:left;width:35%;padding:.7rem;border-bottom:1px solid #fff}
+td{padding:.7rem;border-bottom:1px dotted #aaa}
+</style>
+</head>
+<body>
+<header><h1>Online Application Form</h1></header>
+
+<section id="apply" class="page">
+  <form id="regForm">
+    <div class="input-group"><label>Full Name:</label><input type="text" id="fullname" required></div>
+    <div class="input-group"><label>Email:</label><input type="email" id="email" required></div>
+    <div class="input-group"><label>Phone:</label><input type="text" id="phone" required></div>
+    <div class="input-group"><label>Gender:</label>
+      <select id="gender" required>
+        <option value="">Select</option><option>Male</option><option>Female</option><option>Other</option>
+      </select></div>
+    <div class="input-group"><label>Date of Birth:</label><input type="date" id="dob" required></div>
+    <div class="input-group"><label>Course Applied For:</label>
+      <select id="course" required>
+        <option value="">Select</option><option>B.E. CSE</option><option>B.E. ISE</option><option>B.E. ECE</option><option>MCA</option>
+      </select></div>
+    <div class="input-group"><label>Address:</label><textarea id="address" rows="3" required></textarea></div>
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <div id="result" style="display:none">
+    <h2 class="ok">Application submitted successfully!</h2>
+    <table id="resTable"></table>
+    <p style="margin-top:1rem"><button id="again">Back to form</button></p>
+  </div>
+</section>
+
+<script>
+$(document).ready(function () {
+  // Validate, then display the formatted details
+  $("#regForm").submit(function (e) {
+    e.preventDefault();
+    $(".error").remove();
+    var valid = true;
+    if ($("#fullname").val().trim().length < 3) {
+      $("#fullname").after('<div class="error">Name must have at least 3 characters.</div>');
+      valid = false;
+    }
+    if (!/^[6-9][0-9]{9}$/.test($("#phone").val().trim())) {
+      $("#phone").after('<div class="error">Enter a valid 10-digit phone number.</div>');
+      valid = false;
+    }
+    if (!valid) return;
+
+    var rows = [["Full Name", "#fullname"], ["Email", "#email"], ["Phone", "#phone"],
+                ["Gender", "#gender"], ["Date of Birth", "#dob"], ["Course", "#course"], ["Address", "#address"]];
+    var html = "";
+    $.each(rows, function (i, r) {
+      html += "<tr><th>" + r[0] + "</th><td>" + $("<div>").text($(r[1]).val().trim()).html() + "</td></tr>";
+    });
+    $("#resTable").html(html);
+    $("#regForm").slideUp();
+    $("#result").fadeIn();
+  });
+
+  $("#again").click(function () {
+    $("#result").hide();
+    $("#regForm")[0].reset();
+    $("#regForm").slideDown();
+  });
+});
+</script>
+</body>
+</html>
